@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Movimento Jovem Empreendedor</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--fundo:#f5f8fc;--cartao:#fff;--texto:#14213d;--suave:#4c5a78;--azul:#1d3fae;--amarelo:#ffc233}
+body.escuro{--fundo:#0f1830;--cartao:#1a2647;--texto:#eef2fb;--suave:#b4bfda;--azul:#9db4ff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Bricolage Grotesque',system-ui,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.65;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--azul)}
+header,main,footer{width:min(960px,100% - 32px);margin-inline:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0}
+.marca{font-weight:800;text-decoration:none;color:var(--texto)}
+button,input{font:inherit;color:inherit}
+.icone{background:var(--cartao);border:2px solid var(--texto);border-radius:8px;padding:4px 12px;cursor:pointer}
+#menu{display:none;flex-direction:column;position:absolute;right:max(16px,50% - 480px);top:64px;background:var(--cartao);border:2px solid var(--texto);border-radius:12px;padding:8px;z-index:2}
+#menu.aberto{display:flex}
+#menu a{padding:8px 16px;text-decoration:none}
+.faixa{height:14px;background:repeating-linear-gradient(135deg,var(--amarelo) 0 18px,#d9480f 18px 30px,#1d3fae 30px 48px)}
+main{flex:1;padding:40px 0}
+h1{font-size:clamp(2.1rem,7vw,4.2rem);line-height:1.05;font-weight:800;margin-bottom:20px}
+h2{margin:48px 0 16px}
+.lema{font-size:1.25rem;color:var(--suave);max-width:36ch;margin-bottom:28px}
+.botao{display:inline-block;background:var(--amarelo);color:#14213d;font-weight:800;text-decoration:none;padding:12px 26px;border-radius:40px;border:2px solid #14213d}
+.botao:hover{transform:translateY(-2px)}
+#pesquisa{width:100%;padding:12px 16px;border-radius:10px;border:2px solid var(--suave);background:var(--cartao);margin-bottom:8px}
+.curso{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px;background:var(--cartao);border-left:10px solid var(--cor);margin-top:12px;text-decoration:none;color:var(--texto);border-radius:0 14px 14px 0;transition:padding .2s}
+.curso:hover{padding-left:30px}
+.curso strong{font-size:1.3rem;display:block}
+.curso span{color:var(--suave)}
+.texto{max-width:65ch;font-size:1.1rem;margin-bottom:20px}
+.duracao{margin-bottom:24px;font-weight:600}
+.redes{display:flex;gap:20px;justify-content:center;margin-bottom:8px}
+footer{text-align:center;padding:24px 0;color:var(--suave)}
+#aviso{position:fixed;bottom:20px;left:50%;translate:-50%;background:#14213d;color:#fff;padding:10px 20px;border-radius:30px;width:max-content;max-width:90%}
+:focus-visible{outline:3px solid #d9480f;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.heroi{background:linear-gradient(125deg,#14213d,#1d3fae);color:#fff;padding:clamp(24px,6vw,64px);border-radius:24px}
+.heroi .lema{color:#dbe4ff}
+.caixa{background:var(--cartao);border-radius:14px;padding:20px;margin:14px 0}
+.campo{display:block;width:100%;padding:10px;margin:4px 0 12px;border:2px solid var(--suave);border-radius:8px;background:var(--cartao);color:var(--texto);font:inherit}
+textarea.campo{min-height:90px}
+.barra{height:14px;background:var(--azul);border-radius:8px;margin-bottom:10px}
+table{width:100%;border-collapse:collapse}
+td,th{text-align:left;padding:6px;border-bottom:1px solid var(--suave)}
+.rolar{overflow:auto;max-height:320px}
+.botao{cursor:pointer;margin:4px 0}
+.voltar{display:inline-flex;align-items:center;gap:8px;padding:8px 20px 8px 12px;margin-bottom:20px;border:2px solid var(--azul);border-radius:40px;background:var(--cartao);color:var(--azul);font-weight:600;text-decoration:none}
+.voltar::before{content:"‹";font-size:1.6rem;line-height:1}
+.voltar:hover{background:#1d3fae;border-color:#1d3fae;color:#fff}
+.pasta{margin-top:12px}
+.pasta>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 22px;background:var(--amarelo);color:#14213d;border-radius:16px;font-weight:800;font-size:1.2rem}
+.pasta>summary::after{content:"Abrir";font-size:.95rem;border:2px solid #14213d;border-radius:30px;padding:2px 14px}
+.pasta[open]>summary::after{content:"Fechar"}
+.pasta>div{padding-top:14px}
+.noticia{background:var(--cartao);border-left:8px solid var(--amarelo);border-radius:0 12px 12px 0;margin:10px 0;padding:14px 18px}
+.noticia summary{cursor:pointer;font-weight:600}
+.noticia small{display:block;color:var(--suave);font-weight:400}
+.noticia p{margin:10px 0;white-space:pre-wrap}
+.paginas{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.paginas button:disabled{opacity:.35;cursor:default}
+.apagar{background:#fff;color:#b3261e;border:2px solid #b3261e;border-radius:30px;padding:6px 16px;margin:4px;font-weight:600;cursor:pointer}
+.apagar:hover{background:#b3261e;color:#fff}
+iframe{width:100%;height:60vh;border:0;border-radius:10px}
+.barra-zap{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.barra-zap label,.barra-zap button{cursor:pointer;background:var(--cartao);color:var(--texto);border:2px solid #128c4a;border-radius:30px;padding:8px 14px;font:inherit}
+.grelha{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.grelha:has(.caixa){grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.numero{background:linear-gradient(135deg,#14213d,#1d3fae);color:#fff;border-radius:16px;padding:16px;font-weight:600}
+.numero b{display:block;font-size:2.4rem;color:var(--amarelo)}
+/* Painel em tons quentes, com barra lateral */
+body.painel{--fundo:#faf9f5;--cartao:#fff;--texto:#2b2a27;--suave:#6f6b62;--azul:#c15f3c;--amarelo:#c15f3c}
+body.painel.escuro{--fundo:#262624;--cartao:#30302e;--texto:#f3f1ea;--suave:#b7b3a8}
+body.painel h1,body.painel h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.01em}
+body.painel h1{font-size:2.2rem}
+body.painel #conteudo{display:grid;grid-template-columns:230px minmax(0,1fr);gap:0 28px;align-content:start}
+body.painel #conteudo>h1,body.painel #conteudo>.voltar{grid-column:1/-1;justify-self:start}
+.lateral{display:flex;flex-direction:column;gap:4px;align-self:start;position:sticky;top:100px;border-right:1px solid rgba(128,120,100,.22);padding-right:14px;max-height:calc(100vh - 120px);overflow:auto}
+.lateral button{flex:none;text-align:left;background:none;border:0;border-radius:10px;padding:10px 12px;cursor:pointer;margin:0;width:100%;color:var(--texto);font:inherit;box-shadow:none}
+.lateral button:hover,.lateral button.ativo{background:rgba(193,95,60,.13)}
+.lateral button.ativo{font-weight:600}
+body.painel .area .caixa{margin-top:0;border-radius:18px;padding:26px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+body.painel .botao{background:#c15f3c;border-color:#c15f3c;color:#fff;border-radius:12px;padding:10px 20px}
+body.painel .numero{background:var(--cartao);color:var(--texto);border:1px solid rgba(128,120,100,.22)}
+body.painel .barra{background:#c15f3c}
+@media (max-width:800px){
+body.painel #conteudo{grid-template-columns:minmax(0,1fr)}
+.lateral{flex-direction:row;position:static;border:0;padding:0 0 10px;overflow-x:auto}
+.lateral button{width:auto;white-space:nowrap}
+}
+html{scroll-behavior:smooth}
+body{background-image:radial-gradient(circle at 100% 0,rgba(29,63,174,.08),transparent 45%)}
+.marca::before{content:"🎓";display:inline-block;background:var(--amarelo);border-radius:10px;padding:2px 8px;margin-right:10px}
+.heroi{box-shadow:0 20px 45px rgba(20,33,61,.25)}
+.caixa,.cartao,.noticia{box-shadow:0 6px 20px rgba(20,33,61,.09)}
+.cartao{background:var(--cartao);border-radius:16px;padding:20px;border-top:5px solid var(--amarelo)}
+#lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+#lista .curso{flex-direction:column;align-items:flex-start;border-left:0;border-top:7px solid var(--cor);border-radius:16px;margin:0;box-shadow:0 8px 24px rgba(20,33,61,.1);transition:transform .2s,box-shadow .2s}
+#lista .curso:hover{padding-left:20px;transform:translateY(-4px);box-shadow:0 16px 32px rgba(20,33,61,.18)}
+#lista .curso b{color:var(--azul)}
+footer{border-top:1px solid rgba(128,140,170,.3)}
+/* Estilo claro e moderno */
+:root{--fundo:#fff;--texto:#0d0c22;--suave:#565564;--azul:#0d0c22}
+body{background-image:none}
+body.escuro{--azul:#cfd3ff}
+.faixa,.marca::before{display:none}
+header,main,footer{width:min(1220px,100% - 40px)}
+header{padding:24px 0;justify-content:flex-start;gap:32px}
+header>div{order:3;margin-left:auto}
+.marca{font-size:1.25rem;font-style:italic}
+.botao{background:#0d0c22;color:#fff;border-color:#0d0c22;padding:14px 30px}
+.heroi .botao{background:#fff;color:#0d0c22}
+.heroi{background:#0d0c22}
+.capa{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-bottom:48px}
+.capa h1{font-size:clamp(2.2rem,4.8vw,3.8rem)}
+.capa h1 em{font-style:normal;color:#ea4c89;display:block}
+.capa ul{list-style:none;margin:24px 0}
+.capa li{margin:12px 0}
+.capa li::before{content:"✓";display:inline-block;width:24px;height:24px;line-height:24px;text-align:center;border-radius:50%;background:#fde8f0;color:#ea4c89;font-weight:800;margin-right:10px}
+.alternar{display:inline-flex;background:rgba(128,128,160,.1);border-radius:40px;padding:3px;margin-bottom:28px}
+.alternar a{padding:8px 16px;border-radius:40px;font-size:.8rem;font-weight:800;text-decoration:none;color:var(--suave)}
+.alternar .ativo{background:var(--cartao);color:var(--texto);box-shadow:0 1px 6px rgba(0,0,0,.15)}
+.montra{background:#0b0a10;color:#fff;border-radius:24px;min-height:430px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:48px;padding:32px;text-align:center}
+.esfera{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#5b7cff,transparent 60%),radial-gradient(circle at 80% 45%,#ff4f8b,transparent 60%),radial-gradient(circle at 45% 90%,#22c58b,#7b2cbf 70%);box-shadow:0 0 0 35px rgba(123,44,191,.12),0 0 0 75px rgba(123,44,191,.06);animation:pulsar 3s ease-in-out infinite}
+@keyframes pulsar{50%{transform:scale(1.07)}}
+@media (min-width:1000px){
+#abrir{display:none}
+#menu{display:flex;position:static;flex-direction:row;border:0;background:none;padding:0}
+#menu a{padding:6px 12px;font-weight:600;color:var(--texto)}
+}
+@media (max-width:800px){.capa{grid-template-columns:1fr}.montra{min-height:320px}}
+@media (prefers-reduced-motion:reduce){.esfera{animation:none}}
+</style>
+</head>
+<body>
+<div class="faixa"></div>
+<header>
+  <a class="marca" href="#inicio">Movimento Jovem Empreendedor</a>
+  <div>
+    <button class="icone" id="tema" aria-label="Mudar tema claro ou escuro">◐</button>
+    <button class="icone" id="abrir" aria-label="Menu" aria-expanded="false">☰</button>
+  </div>
+  <nav id="menu">
+    <a href="#inicio">Início</a>
+    <a href="#sala">Sala de aulas</a>
+    <a href="#admin">Administrador</a>
+    <a href="#" data-link="exame">Exame de experiência</a>
+    <a href="#" data-link="informacao">Informação</a>
+    <a href="#" data-link="sobre">Sobre nós</a>
+  </nav>
+</header>
+<main id="conteudo"></main>
+<footer>
+  <div class="redes">
+    <a href="#" data-link="facebook">Facebook</a>
+    <a href="#" data-link="whatsapp">WhatsApp</a>
+    <a href="#" data-link="instagram">Instagram</a>
+  </div>
+  <p>© <span id="ano"></span> agencyproject@gmail.com. Tudo sobre o seu trabalho.</p>
+</footer>
+<div id="aviso" role="status" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+// Base de dados (URL do projeto e chave publishable/anon). Vazio = teste só neste navegador
+const SUPA_URL="", SUPA_KEY="";
+// Coloque aqui os seus links
+const LINKS = {exame:"#exame", informacao:"", sobre:"", facebook:"", whatsapp:"", instagram:""};
+let INSCRICAO = "https://docs.google.com/forms/d/e/1FAIpQLSeZIZTETxgWWAtqsVpqpkmNs1CE1KPeYFTHh35p0edhZ6cCVw/viewform";
+
+// duracao vazia = "a confirmar"
+const CURSOS = [
+ {id:"informatica", nome:"Informática", cor:"#1d3fae", duracao:"3 meses", resumo:"Computador, Word, Excel, PowerPoint e internet",
+  texto:"Aprenda a usar o computador com confiança nos estudos, no trabalho e no dia a dia. Vai conhecer os componentes do computador e o sistema operativo, organizar ficheiros, escrever no Word, criar folhas de cálculo no Excel, preparar apresentações no PowerPoint e usar a internet e o correio eletrónico com segurança. Com exercícios práticos, poderá fazer o seu currículo, trabalhos escolares e apoiar a gestão de um pequeno negócio."},
+ {id:"infantil", nome:"Educação Infantil", cor:"#d9480f", duracao:"", resumo:"Desenvolvimento e cuidado das crianças",
+  texto:"Aprenda a acompanhar e estimular o desenvolvimento das crianças nos primeiros anos de vida. Vai explorar a aprendizagem através do brincar, a planificação de atividades, a literacia e a numeracia iniciais, a higiene, a alimentação, a segurança, a educação inclusiva e a comunicação com as famílias, para criar um ambiente acolhedor e seguro."},
+ {id:"matematica", nome:"Matemática", cor:"#7b2cbf", duracao:"", resumo:"Funções, equações, polinómios e logaritmos",
+  texto:"Estude os fundamentos da Matemática, desde os princípios das funções até às equações e aos gráficos, incluindo polinómios, equações quadráticas, logaritmos e outros temas de Matemática I. Temos materiais de apoio e videoaulas gravadas para melhorar a aprendizagem e o envolvimento dos alunos."},
+ {id:"marketing", nome:"Marketing Digital", cor:"#c2185b", duracao:"3 meses", resumo:"Redes sociais, conteúdos e publicidade online",
+  texto:"Aprenda a divulgar produtos, serviços e ideias na internet. Vai explorar a gestão de redes sociais, a criação de conteúdos, a publicidade online, o atendimento ao cliente e a análise de resultados, além de conhecer o seu público e planear campanhas, com projetos práticos."},
+ {id:"logistica", nome:"Logística", cor:"#0f766e", duracao:"", resumo:"Stocks, armazéns, compras e transporte",
+  texto:"Aprenda como os produtos são planeados, armazenados e transportados até ao cliente. Vai explorar a gestão de stocks, a organização de armazéns, as compras, a receção e expedição, o transporte, a documentação e a segurança no trabalho, reduzindo desperdícios e custos."}
+];
+
+const $ = s => document.querySelector(s);
+let botaoInscrever = `<a class="botao" href="${INSCRICAO}" target="_blank" rel="noopener">Inscrever-se</a>`;
+const limpar = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+
+function mostrar(){
+  const id = location.hash.slice(1);
+  const c = CURSOS.find(x => x.id === id);
+  if(c){
+    $("#conteudo").innerHTML = `<a class="voltar" href="#inicio">Voltar aos cursos</a>
+      <h1 style="border-bottom:8px solid ${c.cor}">Curso de ${c.nome}</h1>
+      <p class="texto">${c.texto}</p>
+      <p class="duracao">Duração: ${c.duracao || "a confirmar"}</p>${botaoInscrever}`;
+  } else {
+    $("#conteudo").innerHTML = `<h1>Aprenda hoje, empreenda amanhã</h1>
+      <p class="lema">A educação não muda o mundo. A educação muda as pessoas, e as pessoas mudam o mundo.</p>
+      ${botaoInscrever}
+      <h2>Os nossos cursos</h2>
+      <input id="pesquisa" type="search" placeholder="Pesquisar curso" aria-label="Pesquisar curso">
+      <div id="lista"></div>
+      <p style="margin-top:24px">Não encontra o seu curso? <a href="mailto:agencyproject@gmail.com?subject=Informação sobre cursos">Fale connosco</a></p>`;
+    listar("");
+    $("#pesquisa").oninput = e => listar(e.target.value);
+  }
+  document.title = (c ? "Curso de " + c.nome + " | " : "") + "Movimento Jovem Empreendedor";
+  $("#menu").classList.remove("aberto");
+  $("#abrir").setAttribute("aria-expanded", false);
+  scrollTo(0,0);
+}
+
+function listar(termo){
+  const achados = CURSOS.filter(c => limpar(c.nome + " " + c.resumo).includes(limpar(termo)));
+  $("#lista").innerHTML = achados.map(c => `<a class="curso" style="--cor:${c.cor}" href="#${c.id}">
+    <div><strong>${c.nome}</strong><span>${c.resumo}</span></div><b>Ver curso</b></a>`).join("")
+    || "<p>Nenhum curso encontrado. Tente outra palavra.</p>";
+}
+
+let relogio;
+function aviso(t){
+  $("#aviso").textContent=t; $("#aviso").hidden=false;
+  clearTimeout(relogio); relogio=setTimeout(()=>$("#aviso").hidden=true,3000);
+}
+function ligar(){
+  document.querySelectorAll("[data-link]").forEach(a=>{
+    const url=LINKS[a.dataset.link];
+    a.href=url||"#";
+    a.onclick=url?null:e=>{e.preventDefault();aviso(a.textContent+": disponível em breve")};
+  });
+}
+$("#abrir").onclick = () => $("#abrir").setAttribute("aria-expanded", $("#menu").classList.toggle("aberto"));
+$("#tema").onclick = () => {
+  const escuro = document.body.classList.toggle("escuro");
+  try{ localStorage.setItem("tema", escuro ? "escuro" : "claro"); }catch(e){}
+};
+try{ if(localStorage.getItem("tema") === "escuro") document.body.classList.add("escuro"); }catch(e){}
+
+$("#ano").textContent = new Date().getFullYear();
+addEventListener("hashchange", mostrar);
+mostrar();
+
+const GANCHOS={informatica:"Do primeiro clique ao currículo pronto.",infantil:"Cuidar bem hoje é preparar o futuro.",matematica:"Perceba o porquê, não decore apenas a fórmula.",marketing:"Faça a sua ideia chegar a quem precisa dela.",logistica:"O produto certo, no lugar certo, à hora certa."};
+CURSOS.forEach(c=>c.texto=GANCHOS[c.id]+" "+c.texto);
+CURSOS.push(
+ {id:"ingles",nome:"Inglês",cor:"#0369a1",duracao:"5 meses",resumo:"Aprenda um novo idioma e descubra a língua inglesa",
+  texto:"Abra portas para o mundo com o inglês. Vai explorar a cultura, a tecnologia e muitos outros temas, tudo em inglês, com um chatbot que ajuda na tradução de palavras, aulas gravadas para estudo individual e acompanhamento do professor 24 horas. São quatro meses de ensino e um mês de práticas e conversas em grupo, em dias previamente marcados, para comunicar com confiança."},
+ {id:"programacao",nome:"Programação",cor:"#166534",duracao:"",resumo:"Imagine, programe e crie o que quiser",
+  texto:"Transforme as suas ideias em tecnologia. Vai aprender a criar sites, aplicações Android (APK) e sistemas, trabalhando tanto no front-end como no back-end. Os temas avançam passo a passo, com explicações simples, para que possa criar e avaliar os seus próprios projetos."},
+ {id:"economia",nome:"Economia e Gestão",cor:"#a16207",duracao:"3 meses",resumo:"Negócios, finanças e empreendedorismo",
+  texto:"Gerir bem é o primeiro passo para crescer. Vai explorar a oferta e a procura, a formação de preços, o orçamento, a contabilidade básica, o controlo de custos, o planeamento, a liderança, a gestão de equipas e o plano de negócios, com exercícios e casos práticos para tomar melhores decisões."}
+);
+
+/* ===== Exame e administrador ===== */
+let S={enunciado:"Leia os ficheiros do exame e responda com as suas próprias palavras.",cursos:CURSOS};
+let admin=false, sinais;
+const x=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const v=id=>$("#"+id).value.trim();
+const online=!!(SUPA_URL&&SUPA_KEY&&window.supabase);
+const db=online?supabase.createClient(SUPA_URL,SUPA_KEY):null;
+const ok=r=>{if(r.error)throw r.error;return r.data};
+// Funcionar também ao abrir o ficheiro no telemóvel
+if(!crypto.randomUUID)crypto.randomUUID=()=>([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
+const memoria=new Map();
+async function idb(chave,valor){
+  try{return await idbReal(chave,valor)}
+  catch(e){
+    aviso("Este navegador não guarda os dados. Perdem-se ao fechar a página.");
+    if(valor===undefined)return memoria.get(chave);
+    memoria.set(chave,valor);
+  }
+}
+function idbReal(chave,valor){
+  return new Promise((res,rej)=>{
+    const o=indexedDB.open("mje",1);
+    o.onupgradeneeded=()=>o.result.createObjectStore("kv");
+    o.onerror=()=>rej(o.error);
+    o.onsuccess=()=>{
+      const t=o.result.transaction("kv","readwrite"), k=t.objectStore("kv");
+      const q=valor===undefined?k.get(chave):k.put(valor,chave);
+      t.oncomplete=()=>res(q.result);t.onerror=()=>rej(t.error);
+    };
+  });
+}
+const API=online?{
+  async site(n){if(n)ok(await db.from("site").upsert({id:1,dados:n}));else return ok(await db.from("site").select("dados").eq("id",1).maybeSingle())?.dados},
+  async url(n){return db.storage.from("exame").getPublicUrl(n).data.publicUrl},
+  async ficheiros(){return ok(await db.storage.from("exame").list("",{limit:1000})).map(f=>({nome:f.name,url:db.storage.from("exame").getPublicUrl(f.name).data.publicUrl}))},
+  async enviar(f,nome){ok(await db.storage.from("exame").upload(nome,f))},
+  async apagar(n){ok(await db.storage.from("exame").remove([n]))},
+  async responder(r){ok(await db.from("respostas").insert({dados:r}))},
+  async respostas(){return ok(await db.from("respostas").select("dados").order("id",{ascending:false})).map(l=>l.dados)},
+  async entrar(email,password){ok(await db.auth.signInWithPassword({email,password}))},
+  async anexar(f,n){ok(await db.storage.from("entregas").upload(n,f))},
+  async anexo(n){return ok(await db.storage.from("entregas").createSignedUrl(n,3600)).signedUrl},
+  async apagarExame(id,campo,anexos){
+    if(anexos.length)ok(await db.storage.from("entregas").remove(anexos));
+    ok(await db.from("respostas").delete().eq("dados->>"+campo,id));
+  },
+  async senha(antiga,nova){
+    const u=ok(await db.auth.getUser()).user;
+    ok(await db.auth.signInWithPassword({email:u.email,password:antiga}));
+    ok(await db.auth.updateUser({password:nova}));
+  },
+  async limpar(){ok(await db.from("respostas").delete().gt("id",0))},
+  async apagarAlertas(nome){let q=db.from("respostas").delete().not("dados->>alerta","is",null);if(nome!==null)q=q.eq("dados->>nome",nome);ok(await q)},
+  sair(){db.auth.signOut()}
+}:{
+  async url(n){const f=(await idb("fich")||[]).find(f=>f.nome===n);return f?URL.createObjectURL(f.blob):""},
+  async site(n){if(n)await idb("site",n);else return idb("site")},
+  async ficheiros(){return (await idb("fich")||[]).map(f=>({nome:f.nome,url:URL.createObjectURL(f.blob)}))},
+  async enviar(f,nome){await idb("fich",[...await idb("fich")||[],{nome,blob:f}])},
+  async apagar(n){await idb("fich",(await idb("fich")).filter(f=>f.nome!==n))},
+  async responder(r){await idb("resp",[r,...await idb("resp")||[]])},
+  async respostas(){return await idb("resp")||[]},
+  async entrar(_,p){const g=await idb("senha");if(!p||(g&&g!==p))throw 0;if(!g)await idb("senha",p)},
+  async anexar(f,n){await idb("e:"+n,f)},
+  async anexo(n){const f=await idb("e:"+n);return f?URL.createObjectURL(f):""},
+  async apagarExame(id,campo,anexos){
+    for(const n of anexos)await idb("e:"+n,null);
+    await idb("resp",(await idb("resp")||[]).filter(r=>r[campo]!==id));
+  },
+  async senha(antiga,nova){if(antiga!==await idb("senha"))throw 0;await idb("senha",nova)},
+  async limpar(){await idb("resp",[])},
+  async apagarAlertas(nome){await idb("resp",(await idb("resp")||[]).filter(r=>!r.alerta||(nome!==null&&r.nome!==nome)))},
+  sair(){}
+};
+const falha=e=>{console.error(e);aviso("Não foi possível concluir. Verifique os dados e a ligação.")};
+const media=f=>{
+  const n=f.nome.toLowerCase(), u=x(f.url);
+  if(/\.(jpe?g|png|gif|webp)$/.test(n))return `<img src="${u}" alt="${x(f.nome)}" style="max-width:100%">`;
+  if(/\.(mp3|wav|ogg|m4a|aac)$/.test(n))return `<audio src="${u}" controls style="width:100%"></audio>`;
+  if(/\.(mp4|webm|mov)$/.test(n))return `<video src="${u}" controls style="max-width:100%"></video>`;
+  if(!n.endsWith(".pdf"))return `<a href="${u}" download>Baixar ${x(f.nome)}</a>`;
+  return `<div class="pdf" data-u="${u}" style="max-height:70vh;overflow:auto">A abrir o PDF...</div>`;
+};
+
+async function abrirPdfs(){
+  if(!window.pdfjsLib){document.querySelectorAll(".pdf").forEach(el=>el.innerHTML=`<a href="${x(el.dataset.u)}" download="documento.pdf">Baixar PDF</a>`);return}
+  pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  for(const el of document.querySelectorAll(".pdf:not([data-ok])")){
+    el.dataset.ok=1;
+    try{
+      const doc=await pdfjsLib.getDocument(el.dataset.u).promise;
+      el.textContent="";
+      for(let n=1;n<=doc.numPages;n++){
+        const pg=await doc.getPage(n), vp=pg.getViewport({scale:1.6}), c=document.createElement("canvas");
+        c.width=vp.width;c.height=vp.height;c.style.width="100%";el.append(c);
+        await pg.render({canvasContext:c.getContext("2d"),viewport:vp}).promise;
+      }
+    }catch(e){console.error(e);el.textContent="Não foi possível abrir este PDF."}
+  }
+}
+let ultimo=0;
+const voltou=()=>setTimeout(()=>{if(sinais&&!document.hidden)sinais.anexar=false},1500);
+addEventListener("focus",voltou);document.addEventListener("visibilitychange",voltou);
+function alerta(motivo,contador){
+  if(!sinais||(contador==="saidas"&&sinais.anexar))return;
+  if(contador==="saidas"){if(Date.now()-ultimo<1500)return;ultimo=Date.now()}
+  sinais[contador]++;
+  API.responder({alerta:motivo,id:sinais.id,nome:sinais.nome,data:new Date().toLocaleString("pt")}).catch(console.error);
+}
+function inicio(){
+  sinais=null;
+  $("#conteudo").innerHTML=`<h1>Exame de experiência</h1><p class="texto">Durante o exame não saia desta página. Saídas, colagens e texto inserido de repente são comunicados ao administrador.</p>
+  <input class="campo" id="nome" placeholder="O seu nome completo"><button class="botao" id="comecar">Começar o exame</button>`;
+  $("#comecar").onclick=()=>{
+    const nome=v("nome");
+    if(!nome)return aviso("Escreva o seu nome");
+    document.documentElement.requestFullscreen?.().catch(()=>{});
+    exame(nome).catch(falha);
+  };
+}
+async function exame(nome){
+  const fs=(await API.ficheiros()).filter(f=>!f.nome.startsWith("nov-"));
+  if(location.hash!=="#exame")return;
+  sinais={id:Date.now()+"-"+Math.random().toString(36).slice(2),nome,saidas:0,colagens:0,suspeitas:0,inicio:Date.now()};
+  $("#conteudo").innerHTML=`<h1>Exame de experiência</h1><p class="texto">${x(S.enunciado)}</p>
+  ${fs.map(f=>`<div class="caixa">${media(f)}</div>`).join("")||"<p>Ainda não há ficheiros.</p>"}
+  ${(S.ligacoes||[]).filter(u=>seguro(u)).map(u=>`<div class="caixa">${moldura(u)}</div>`).join("")}
+  <p><b>Atenção:</b> este exame regista as saídas da página, as tentativas de colar texto e o tempo de resposta.</p>
+  <textarea class="campo" id="resp" rows="10" placeholder="A sua resposta"></textarea>
+  <div class="barra-zap">
+  <label>📷 Câmara<input type="file" accept="image/*,video/*" capture="environment" hidden></label>
+  <label>🖼️ Galeria<input type="file" accept="image/*,video/*" multiple hidden></label>
+  <label>🎵 Áudio<input type="file" accept="audio/*" multiple hidden></label>
+  <label>📄 Documento<input type="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt" multiple hidden></label>
+  <button type="button" id="voz">🎤 Gravar voz</button><button type="button" id="maisLink">🔗 Link</button>
+  ${["😀","👍","🙏","✅","❓"].map(e=>`<button type="button" data-emoji="${e}">${e}</button>`).join("")}</div>
+  <input class="campo" id="alink" placeholder="https://... e toque em 🔗 Link"><div id="anexos"></div>
+  <button class="botao" id="entregar">Entregar exame</button>`;
+  abrirPdfs();
+  const anexos=[], links=[];
+  let gravador;
+  const mostrarAnexos=()=>{
+    $("#anexos").innerHTML=[...anexos.map(f=>f.name),...links].map((n,i)=>`<p>📎 ${x(n)} <button class="apagar" data-r="${i}">🗑 Retirar</button></p>`).join("");
+    document.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{const i=+b.dataset.r;i<anexos.length?anexos.splice(i,1):links.splice(i-anexos.length,1);mostrarAnexos()});
+  };
+  const juntar=f=>{if(f.size>20e6)return aviso("Cada ficheiro pode ter até 20 MB");anexos.push(f);mostrarAnexos()};
+  document.querySelectorAll(".barra-zap input").forEach(i=>{
+    i.onclick=()=>sinais.anexar=true;
+    i.onchange=()=>{[...i.files].forEach(juntar);i.value=""};
+  });
+  document.querySelectorAll("[data-emoji]").forEach(b=>b.onclick=()=>$("#resp").value+=b.dataset.emoji);
+  $("#maisLink").onclick=()=>{if(!seguro(v("alink")))return aviso("O link deve começar por https://");links.push(v("alink"));$("#alink").value="";mostrarAnexos()};
+  $("#voz").onclick=async()=>{
+    if(gravador?.state==="recording")return gravador.stop();
+    try{
+      sinais.anexar=true;
+      const fluxo=await navigator.mediaDevices.getUserMedia({audio:true}), partes=[];
+      sinais.anexar=false;
+      gravador=new MediaRecorder(fluxo);
+      gravador.ondataavailable=e=>partes.push(e.data);
+      gravador.onstop=()=>{
+        fluxo.getTracks().forEach(t=>t.stop());
+        const tipo=gravador.mimeType;
+        juntar(new File(partes,"voz-"+(anexos.length+1)+(tipo.includes("mp4")?".m4a":".ogg"),{type:tipo}));
+        $("#voz").textContent="🎤 Gravar voz";
+      };
+      gravador.start();$("#voz").textContent="⏹ Parar gravação";
+    }catch(e){sinais.anexar=false;aviso("Não foi possível usar o microfone")}
+  };
+  for(const ev of ["paste","drop"])$("#resp").addEventListener(ev,e=>{e.preventDefault();alerta("Tentou colar texto","colagens");aviso("Colar texto não é permitido")});
+  let tam=0;
+  $("#resp").oninput=e=>{const n=e.target.value.length;if(n-tam>40)alerta("Texto inserido de repente (possível IA ou preenchimento automático)","suspeitas");tam=n};
+  $("#entregar").onclick=async()=>{
+    if(!v("resp")&&!anexos.length&&!links.length)return aviso("Escreva ou anexe uma resposta");
+    if(gravador?.state==="recording")return aviso("Pare primeiro a gravação");
+    $("#entregar").disabled=true;
+    try{
+      const enviados=[];
+      for(const f of anexos){const n=sinais.id+"-"+enviados.length+"-"+f.name.normalize("NFD").replace(/[^\w.-]/g,"");await API.anexar(f,n);enviados.push(n)}
+      await API.responder({anexos:enviados,links,id:sinais.id,nome,suspeitas:sinais.suspeitas,texto:v("resp"),saidas:sinais.saidas,colagens:sinais.colagens,minutos:Math.round((Date.now()-sinais.inicio)/6000)/10,data:new Date().toLocaleString("pt")});
+      sinais=null;if(document.fullscreenElement)document.exitFullscreen();
+      $("#conteudo").innerHTML="<h1>Exame entregue</h1><p>A sua resposta foi registada.</p>";
+    }catch(e){$("#entregar").disabled=false;falha(e)}
+  };
+}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)alerta("Saiu da página","saidas")});
+addEventListener("blur",()=>setTimeout(()=>{if(document.activeElement?.tagName!=="IFRAME")alerta("Saiu da janela do exame","saidas")},100));
+document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement)alerta("Saiu do ecrã inteiro","saidas")});
+addEventListener("hashchange",()=>{if(location.hash!=="#exame"){alerta("Abandonou o exame","saidas");sinais=null}});
+addEventListener("beforeunload",e=>{if(sinais){alerta("Tentou fechar ou recarregar","saidas");e.preventDefault()}});
+let armado="";
+const entregues=todas=>{const ids=new Set(todas.filter(r=>!r.alerta&&!r.presenca&&r.id).map(r=>r.id));return todas.filter(r=>!r.alerta||!ids.has(r.id))};
+function criarPdf(rs,nomeFicheiro){
+  const d=new jspdf.jsPDF();
+  let y=20;
+  const escrever=(t,tam,negrito)=>{
+    d.setFont("helvetica",negrito?"bold":"normal");d.setFontSize(tam);
+    const limpo=String(t).replace(/[“”]/g,'"').replace(/[‘’]/g,"'").replace(/[^\n\x20-\x7E\xA0-\xFF]/g,"");
+    for(const linha of d.splitTextToSize(limpo,180)){
+      if(y>280){d.addPage();y=20}
+      d.text(linha,15,y);y+=tam*0.5;
+    }
+    y+=3;
+  };
+  rs.forEach((r,i)=>{
+    if(i){d.addPage();y=20}
+    escrever("Exame de experiência",16,true);
+    escrever("Aluno: "+r.nome,12,true);
+    escrever("Entregue em: "+r.data+". Tempo: "+r.minutos+" min.",11);
+    escrever("Resposta",12,true);
+    escrever(r.texto||"Sem texto escrito",12);
+    if(r.links?.length)escrever("Links:\n"+r.links.join("\n"),11);
+    if(r.anexos?.length)escrever("Anexos (ver no painel): "+r.anexos.length,11);
+  });
+  d.save(nomeFicheiro.normalize("NFD").replace(/[^\w.-]/g,"_")+".pdf");
+}
+async function verExames(){
+  const rs=(await API.respostas()).filter(r=>!r.alerta&&!r.presenca), caixa=$("#exames");
+  if(!caixa)return;
+  const chave=rs.map(r=>r.id||r.data).join();
+  if(caixa.dataset.chave===chave&&caixa.dataset.pronto)return;
+  const abertos=new Set([...caixa.querySelectorAll("details[open]")].map(d=>d.dataset.id));
+  caixa.dataset.chave=chave;caixa.dataset.pronto=1;
+  caixa.innerHTML=`<h3>Exames entregues (${rs.length})</h3>${rs.length?'<button class="botao" data-pdf="*">📄 Todos em PDF</button> ':""}${rs.length?'<button class="apagar" data-exame="*">🗑 Apagar todos os exames</button>':""}`+(rs.map(r=>{const id=String(r.id||r.data);return `<details class="noticia" data-id="${x(id)}" ${abertos.has(id)?"open":""}><summary>${x(r.nome)}<small>${x(r.data)}, ${+r.minutos} min. Toque para ver o exame</small></summary>
+  <p>${x(r.texto||"Sem texto escrito")}</p>${(r.links||[]).filter(seguro).map(u=>`<p><a href="${x(u)}" target="_blank" rel="noopener noreferrer">${x(u)}</a></p>`).join("")}
+  ${(r.anexos||[]).map(n=>`<div data-anexo="${x(n)}">📎 ${x(n)}</div>`).join("")}${r.anexos?.length?'<button class="botao" data-ver>Ver anexos</button>':""} <button class="botao" data-pdf="${x(id)}">📄 Baixar em PDF</button> <button class="apagar" data-exame="${x(id)}">🗑 Apagar este exame</button></details>`}).join("")||"<p>Ainda não há exames entregues.</p>");
+}
+async function verAlertas(){
+  if(!admin||!$("#alertas"))return;
+  await verExames();
+  const al=entregues(await API.respostas()).filter(r=>r.alerta);
+  if($("#alertas"))$("#alertas").innerHTML=`<h3>Alertas (${al.length})</h3>${al.length?'<button class="apagar" data-apagar-todos>${armado==="*"?"Confirmar: apagar":"🗑 Apagar todos os alertas"}</button>':""}<div class="rolar">${al.map(r=>`<p>⚠️ <b>${x(r.nome)}</b>: ${x(r.alerta)}, ${x(r.data)} <button class="apagar" data-aluno="${x(r.nome)}">${armado==="n:"+r.nome?"Confirmar: apagar":"🗑 Apagar"}</button></p>`).join("")||"<p>Sem alertas</p>"}</div>`;
+}
+document.addEventListener("click",async e=>{
+  const pdf=e.target.closest("[data-pdf]");
+  if(pdf&&admin){
+    try{
+      const alvo=pdf.dataset.pdf;
+      const rs=(await API.respostas()).filter(r=>!r.alerta&&!r.presenca&&(alvo==="*"||String(r.id||r.data)===alvo));
+      if(rs.length)criarPdf(rs,alvo==="*"?"exames":"exame-"+rs[0].nome);
+    }catch(err){falha(err)}
+    return;
+  }
+  const del=e.target.closest("[data-exame]");
+  if(del&&admin){
+    if(!del.dataset.certo){del.dataset.certo=1;del.textContent="Confirmar: apagar";return}
+    del.disabled=true;
+    try{
+      const alvo=del.dataset.exame;
+      for(const r of (await API.respostas()).filter(r=>!r.alerta&&!r.presenca&&(alvo==="*"||String(r.id||r.data)===alvo)))
+        await API.apagarExame(r.id||r.data,r.id?"id":"data",r.anexos||[]);
+      delete $("#exames").dataset.pronto;
+      await verAlertas();aviso("Apagado");
+    }catch(err){del.disabled=false;falha(err)}
+    return;
+  }
+  const ver=e.target.closest("[data-ver]");
+  if(ver&&admin){
+    ver.disabled=true;
+    try{
+      for(const d of ver.parentElement.querySelectorAll("[data-anexo]"))d.innerHTML=media({nome:d.dataset.anexo,url:await API.anexo(d.dataset.anexo)});
+      await abrirPdfs();
+    }catch(err){ver.disabled=false;falha(err)}
+    return;
+  }
+  const b=e.target.closest("[data-aluno],[data-apagar-todos]");
+  if(!b||!admin)return;
+  const nome=b.hasAttribute("data-aluno")?b.dataset.aluno:null, chave=nome===null?"*":"n:"+nome;
+  if(armado!==chave){armado=chave;b.textContent="Confirmar: apagar";return}
+  armado="";
+  try{await API.apagarAlertas(nome);await verAlertas();aviso("Alertas apagados")}catch(err){falha(err)}
+});
+setInterval(()=>verAlertas().catch(console.error),5000);
+
+async function painel(){
+  if(!admin){
+    $("#conteudo").innerHTML=`<h1>Administrador</h1>${online?'<input class="campo" id="email" type="email" placeholder="Email">':""}
+    <input class="campo" id="senha" type="password" placeholder="Palavra-passe"><button class="botao" id="entrar">Entrar</button>`;
+    $("#entrar").onclick=async()=>{try{await API.entrar(online?v("email"):"",v("senha"));admin=true;await painel()}catch(e){falha(e)}};
+    return;
+  }
+  const [todosF,todas]=await Promise.all([API.ficheiros(),API.respostas()]);
+  const fs=todosF.filter(f=>!f.nome.startsWith("nov-"));
+  const rs=todas.filter(r=>!r.alerta);
+  if(location.hash!=="#admin")return;
+  $("#conteudo").innerHTML=`<h1>Painel do administrador</h1>
+  <div class="caixa" id="exames">A carregar os exames...</div>
+  <div class="caixa" id="alertas"></div>
+  <div class="caixa"><h3>Ficheiros do exame</h3><input type="file" id="novo" multiple accept="image/*,video/*,audio/*,.pdf">
+  ${fs.map(f=>`<p>${x(f.nome)} <button class="apagar" data-n="${x(f.nome)}">Apagar</button></p>`).join("")}</div>
+  <div class="caixa"><h3>Enunciado e cursos</h3><textarea class="campo" id="enun" rows="4">${x(S.enunciado)}</textarea>
+  ${CURSOS.map(c=>`<details><summary>${x(c.nome)}</summary><textarea class="campo" id="t_${c.id}" rows="5">${x(c.texto)}</textarea><input class="campo" id="d_${c.id}" placeholder="Duração" value="${x(c.duracao)}"></details>`).join("")}
+  <button class="botao" id="gravar">Guardar alterações</button></div>
+  
+  <button class="botao" id="sair">Sair</button>`;
+  verAlertas().catch(falha);
+  $("#novo").onchange=async e=>{
+    try{
+      for(const f of e.target.files)await API.enviar(f,Date.now()+"-"+f.name.normalize("NFD").replace(/[^\w.-]/g,""));
+      aviso("Ficheiros enviados");await painel();
+    }catch(e){falha(e)}
+  };
+  document.querySelectorAll("[data-n]").forEach(b=>b.onclick=async()=>{try{await API.apagar(b.dataset.n);await painel()}catch(e){falha(e)}});
+  $("#gravar").onclick=async()=>{
+    S.enunciado=v("enun");CURSOS.forEach(c=>{c.texto=v("t_"+c.id);c.duracao=v("d_"+c.id)});
+    try{await API.site(S);aviso("Guardado")}catch(e){falha(e)}
+  };
+  $("#sair").onclick=()=>{API.sair();admin=false;painel()};
+}
+const limpo=f=>Date.now()+"-"+f.name.normalize("NFD").replace(/[^\w.-]/g,"");
+const seguro=u=>/^https:\/\/\S+$/.test(u);
+function moldura(u){
+  const y=u.match(/^https:\/\/(?:www\.|m\.)?(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/))([\w-]{11})/);
+  return y?`<iframe src="https://www.youtube.com/embed/${y[1]}" allow="fullscreen" title="Vídeo"></iframe>`:`<iframe src="${x(u)}" sandbox="allow-scripts allow-same-origin" title="Link"></iframe>`;
+}
+async function novidades(){
+  const alvo=$("#novidades");
+  if(!alvo)return;
+  alvo.innerHTML=`<details class="pasta"><summary>📁 Novidades (${(S.novidades||[]).length})</summary><div>
+  <input class="campo" id="nbusca" type="search" placeholder="Procurar novidade" aria-label="Procurar novidade"><div id="nlista"></div>
+  <div class="paginas"><button class="icone" id="ant">‹ Anteriores</button><span id="npag"></span><button class="icone" id="seg">Seguintes ›</button></div></div></details>`;
+  let pag=0;
+  const listar10=()=>{
+    const a=(S.novidades||[]).filter(n=>limpar(n.titulo+" "+n.texto+" "+n.data).includes(limpar(v("nbusca"))));
+    const total=Math.max(1,Math.ceil(a.length/10));
+    pag=Math.max(0,Math.min(pag,total-1));
+    const parte=a.slice(pag*10,pag*10+10);
+    $("#npag").textContent=`Página ${pag+1} de ${total}`;
+    $("#ant").disabled=pag===0;$("#seg").disabled=pag===total-1;
+    $("#nlista").innerHTML=parte.map((n,i)=>`<details class="noticia" data-j="${i}"><summary>${x(n.titulo)}<small>${x(n.data)}${n.ficheiro?", com ficheiro":""}</small></summary><p>${x(n.texto)}</p><div></div>${n.link&&seguro(n.link)?`<a class="voltar" href="${x(n.link)}" target="_blank" rel="noopener">Abrir link</a>`:""}</details>`).join("")||"<p>Nenhuma novidade.</p>";
+    document.querySelectorAll("[data-j]").forEach(d=>d.ontoggle=async()=>{
+      const n=parte[d.dataset.j];
+      if(!d.open||!n.ficheiro||d.dataset.pronto)return;
+      d.dataset.pronto=1;
+      try{d.querySelector("div").innerHTML=media({nome:n.ficheiro,url:await API.url(n.ficheiro)});await abrirPdfs()}catch(e){falha(e)}
+    });
+  };
+  $("#nbusca").oninput=()=>{pag=0;listar10()};
+  $("#ant").onclick=()=>{pag--;listar10()};
+  $("#seg").onclick=()=>{pag++;listar10()};
+  listar10();
+}
+async function gravarSite(){await API.site(S);aviso("Guardado")}
+const painelBase=painel;
+painel=async function(){
+  await painelBase();
+  if(location.hash==="#admin"&&!$(".voltar"))$("#conteudo").insertAdjacentHTML("afterbegin",'<a class="voltar" href="#inicio">Voltar ao início</a>');
+  if(!admin||!$("#sair")||$("#publicar"))return;
+  $("#sair").insertAdjacentHTML("beforebegin",`<div class="caixa"><h3>Publicar novidade</h3>
+  <input class="campo" id="ntit" placeholder="Título"><textarea class="campo" id="ntxt" rows="3" placeholder="Texto"></textarea>
+  <input class="campo" id="nlink" placeholder="Link (https://...)">
+  <input type="file" id="nfich" accept="image/*,video/*,audio/*,.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip"><br><button class="botao" id="publicar">Publicar</button>
+  <details><summary>📁 Publicadas (${(S.novidades||[]).length})</summary><div class="rolar">${(S.novidades||[]).map((n,i)=>`<p>${x(n.titulo)} <button class="apagar" data-i="${i}">Apagar</button></p>`).join("")}</div></details></div>
+  <div class="caixa"><h3>Links do exame</h3><input class="campo" id="elink" placeholder="https://..."><button class="botao" id="addlink">Enviar link</button>
+  ${(S.ligacoes||[]).map((u,i)=>`<p>${x(u)} <button class="apagar" data-l="${i}">🗑 Apagar</button></p>`).join("")}</div>
+  <div class="caixa"><h3>Página principal e links</h3><input class="campo" id="tit" placeholder="Título" value="${x(S.titulo||"")}"><input class="campo" id="lem" placeholder="Lema" value="${x(S.lema||"")}">
+  ${["informacao","sobre","facebook","whatsapp","instagram"].map(k=>`<input class="campo" id="l_${k}" placeholder="Link: ${k}" value="${x(LINKS[k])}">`).join("")}<button class="botao" id="gpag">Guardar página</button></div>
+  <div class="caixa"><h3>Resultados</h3><button class="botao" id="csv">Descarregar (CSV)</button> <button class="botao" id="limpar">Apagar respostas e alertas</button></div>`);
+  $("#publicar").onclick=async()=>{
+    if(!v("ntit"))return aviso("Escreva o título");
+    if(v("nlink")&&!seguro(v("nlink")))return aviso("O link deve começar por https://");
+    $("#publicar").disabled=true;
+    try{
+      const f=$("#nfich").files[0], ficheiro=f?"nov-"+limpo(f):"";
+      if(f)await API.enviar(f,ficheiro);
+      S.novidades=[{titulo:v("ntit"),texto:v("ntxt"),link:v("nlink"),ficheiro,data:new Date().toLocaleDateString("pt")},...S.novidades||[]];
+      await gravarSite();await painel();
+    }catch(e){$("#publicar").disabled=false;falha(e)}
+  };
+  document.querySelectorAll("[data-i]").forEach(b=>b.onclick=async()=>{
+    try{
+      const [n]=S.novidades.splice(+b.dataset.i,1);
+      await gravarSite();if(n.ficheiro)await API.apagar(n.ficheiro);await painel();
+    }catch(e){falha(e)}
+  });
+  $("#addlink").onclick=async()=>{
+    if(!seguro(v("elink")))return aviso("O link deve começar por https://");
+    S.ligacoes=[...S.ligacoes||[],v("elink")];
+    try{await gravarSite();await painel()}catch(e){falha(e)}
+  };
+  document.querySelectorAll("[data-l]").forEach(b=>b.onclick=async()=>{S.ligacoes.splice(+b.dataset.l,1);try{await gravarSite();await painel()}catch(e){falha(e)}});
+  $("#gpag").onclick=async()=>{
+    S.titulo=v("tit");S.lema=v("lem");S.links={};
+    ["informacao","sobre","facebook","whatsapp","instagram"].forEach(k=>LINKS[k]=S.links[k]=v("l_"+k));
+    ligar();try{await gravarSite()}catch(e){falha(e)}
+  };
+  $("#csv").onclick=async()=>{
+    const q=t=>'"'+String(t??"").replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"';
+    const col=["nome","data","alerta","texto","minutos"];
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob(["\ufeff"+[col,...entregues(await API.respostas()).map(r=>col.map(c=>r[c]))].map(l=>l.map(q).join(";")).join("\n")],{type:"text/csv"}));
+    a.download="resultados.csv";a.click();
+  };
+  $("#limpar").onclick=async e=>{
+    if(!e.target.dataset.certo){e.target.dataset.certo=1;e.target.textContent="Clique outra vez para apagar tudo";return}
+    try{await API.limpar();await painel()}catch(e){falha(e)}
+  };
+};
+const moldarSala=(nome)=>`<iframe style="height:75vh" allow="camera; microphone; display-capture; fullscreen; autoplay" title="Aula ao vivo" src="https://p2p.mirotalk.com/join?room=${encodeURIComponent(S.sala.codigo)}&name=${encodeURIComponent(nome)}&audio=1&video=1&screen=0&notify=0"></iframe>`;
+async function sala(){
+  S.sala=(await API.site())?.sala||S.sala;
+  if(location.hash!=="#sala")return;
+  const a=S.sala;
+  $("#conteudo").innerHTML=`<a class="voltar" href="#inicio">Voltar ao início</a><h1>Sala de aulas</h1>`+(a?.aberta?`<div class="caixa"><h3>${x(a.titulo||"Aula ao vivo")}</h3><p>${x(a.aviso)}</p>
+  <input class="campo" id="quem" placeholder="O seu nome"><button class="botao" id="entrarAula">Entrar na aula</button></div><div id="video"></div>`:"<p>Não há nenhuma aula aberta. Aguarde o professor.</p>");
+  if(a?.aberta)$("#entrarAula").onclick=async()=>{
+    const nome=v("quem");
+    if(!nome)return aviso("Escreva o seu nome");
+    $("#video").innerHTML=moldarSala(nome);
+    try{await API.responder({presenca:a.codigo,nome,data:new Date().toLocaleString("pt")})}catch(e){console.error(e)}
+  };
+}
+const barras=(titulo,pares)=>{
+  const max=Math.max(1,...pares.map(p=>p[1]));
+  return `<div class="caixa"><h3>${titulo}</h3>${pares.map(([n,q])=>`<p>${x(n)}: ${q}</p><div class="barra" style="width:${q/max*100}%"></div>`).join("")||"<p>Sem dados</p>"}</div>`;
+};
+async function graficos(){
+  const todas=await API.respostas(), alvo=$("#graficos");
+  if(!alvo)return;
+  const ex=todas.filter(r=>!r.alerta&&!r.presenca), al=entregues(todas).filter(r=>r.alerta), pr=todas.filter(r=>r.presenca);
+  const contar=(l,f)=>Object.entries(l.reduce((o,r)=>(o[f(r)]=(o[f(r)]||0)+1,o),{})).slice(0,7);
+  alvo.innerHTML=`<div class="grelha">${[["Exames",ex.length],["Alertas",al.length],["Presenças",pr.length],["Novidades",(S.novidades||[]).length]].map(([n,q])=>`<div class="numero"><b>${q}</b>${n}</div>`).join("")}</div>
+  <div class="grelha">${barras("Exames por dia",contar(ex,r=>r.data.split(",")[0]))}${barras("Alertas por aluno",contar(al,r=>r.nome))}</div>`;
+  if($("#presencas"))$("#presencas").innerHTML=pr.filter(r=>r.presenca===S.sala?.codigo).map(r=>`<p>✅ ${x(r.nome)}, ${x(r.data)}</p>`).join("")||"<p>Ainda ninguém entrou.</p>";
+}
+setInterval(()=>{if(admin)graficos().catch(console.error)},5000);
+const painelAnterior=painel;
+painel=async function(){
+  await painelAnterior();
+  if(!admin||!$("#exames")||$("#graficos"))return;
+  const a=S.sala||{};
+  $("#exames").insertAdjacentHTML("beforebegin",`<div id="graficos"></div>
+  <div class="caixa"><h3>🎥 Sala de aulas (professor)</h3><input class="campo" id="stit" placeholder="Tema da aula" value="${x(a.titulo||"")}"><input class="campo" id="savi" placeholder="Aviso para os alunos" value="${x(a.aviso||"")}">
+  <p>Estado: <b>${a.aberta?"aula aberta":"fechada"}</b></p><button class="botao" id="abrirAula">${a.aberta?"Guardar aviso":"Abrir aula"}</button>
+  ${a.aberta?`<button class="botao" id="darAula">Entrar como professor</button> <button class="botao" id="copiarAula">Copiar convite</button> <button class="botao" id="zapAula">WhatsApp</button> <button class="apagar" id="fecharAula">Encerrar aula</button>`:""}
+  <div id="video"></div><h3>Presenças</h3><div id="presencas"></div></div>`);
+  $("#sair").insertAdjacentHTML("beforebegin",`<div class="caixa"><h3>🔒 Trocar a palavra-passe</h3><input class="campo" type="password" id="antiga" placeholder="Palavra-passe antiga"><input class="campo" type="password" id="nova" placeholder="Nova (mínimo 8 caracteres)"><input class="campo" type="password" id="nova2" placeholder="Repita a nova"><button class="botao" id="trocar">Trocar</button></div>`);
+  const gravarAula=async aberta=>{
+    S.sala={aberta,titulo:v("stit"),aviso:v("savi"),codigo:a.aberta?a.codigo:"aula-"+crypto.randomUUID().slice(0,13)};
+    try{await gravarSite();await painel()}catch(e){falha(e)}
+  };
+  $("#abrirAula").onclick=()=>gravarAula(true);
+  if(a.aberta){
+    const convite=location.href.split("#")[0]+"#sala";
+    $("#darAula").onclick=()=>$("#video").innerHTML=moldarSala("Professor");
+    $("#copiarAula").onclick=()=>navigator.clipboard.writeText(convite).then(()=>aviso("Convite copiado")).catch(()=>aviso(convite));
+    $("#zapAula").onclick=()=>window.open("https://wa.me/?text="+encodeURIComponent("Aula aberta: "+convite),"_blank");
+    $("#fecharAula").onclick=()=>gravarAula(false);
+  }
+  $("#trocar").onclick=async()=>{
+    if(v("nova").length<8||v("nova")!==v("nova2"))return aviso("A nova precisa de 8 caracteres e deve ser igual nas duas caixas");
+    try{await API.senha(v("antiga"),v("nova"));["antiga","nova","nova2"].forEach(i=>$("#"+i).value="");aviso("Palavra-passe alterada")}catch(e){aviso("Não foi possível trocar. Confirme a palavra-passe antiga.")}
+  };
+  await graficos();
+};
+let seccao=0;
+function arrumarPainel(){
+  const c=$("#conteudo");
+  if(!admin||location.hash!=="#admin"||!$("#sair")||c.querySelector(".lateral"))return;
+  document.body.classList.add("painel");
+  const nav=document.createElement("nav"), area=document.createElement("div");
+  nav.className="lateral";area.className="area";
+  const blocos=[...c.children].filter(e=>e.matches("#graficos,.caixa"));
+  const nomes={graficos:"📊 Visão geral",exames:"📝 Exames",alertas:"⚠️ Alertas"};
+  blocos.forEach((b,i)=>{
+    const t=document.createElement("button");
+    t.textContent=nomes[b.id]||b.querySelector("h3")?.textContent||"Secção";
+    t.onclick=()=>{
+      seccao=i;
+      blocos.forEach((o,j)=>o.hidden=j!==i);
+      [...nav.querySelectorAll("button")].forEach((o,j)=>o.classList.toggle("ativo",j===i));
+    };
+    nav.append(t);area.append(b);
+  });
+  nav.append($("#sair"));
+  c.append(nav,area);
+  nav.children[Math.min(seccao,blocos.length-1)].click();
+}
+const painelSemLateral=painel;
+painel=async function(){await painelSemLateral();arrumarPainel()};
+addEventListener("hashchange",()=>{if(location.hash!=="#admin")document.body.classList.remove("painel")});
+const ICONES={informatica:"💻",infantil:"🧸",matematica:"📐",marketing:"📣",logistica:"🚚",ingles:"🌍",programacao:"⌨️",economia:"📊"};
+function extras(){
+  $("#conteudo").insertAdjacentHTML("beforeend",`<h2>Como funciona</h2><div class="grelha">
+  ${[["1. Escolha o curso","Leia o que vai aprender e a duração."],["2. Faça a inscrição","Preencha o formulário online."],["3. Comece a aprender","Acompanhe as aulas e as novidades."]].map(([t,d])=>`<div class="cartao"><h3>${t}</h3><p>${d}</p></div>`).join("")}</div>
+  <h2>Perguntas frequentes</h2>
+  ${[["Como me inscrevo?","Toque em Inscrever-se e preencha o formulário."],["Onde vejo a duração?","Na página de cada curso. Se estiver a confirmar, fale connosco."],["Onde são as aulas ao vivo?","Na Sala de aulas, quando o professor abrir a aula."]].map(([q,r])=>`<details class="noticia"><summary>${q}</summary><p>${r}</p></details>`).join("")}
+  <div class="heroi" style="margin-top:40px"><h2 style="margin-top:0">Fale connosco</h2><p>Tem dúvidas sobre um curso? Escreva-nos.</p><a class="botao" href="mailto:agencyproject@gmail.com">Enviar email</a></div>`);
+}
+const listarBase=listar;
+listar=function(t){
+  listarBase(t);
+  document.querySelectorAll("#lista .curso").forEach(a=>{
+    const id=a.getAttribute("href").slice(1);
+    a.querySelector("strong").insertAdjacentText("afterbegin",(ICONES[id]||"🎓")+" ");
+  });
+};
+let girar;
+function capa(){
+  const d=$("#conteudo .heroi"), t=d.querySelector("h1"), lema=d.querySelector(".lema"), bt=d.querySelector(".botao");
+  d.className="capa";
+  d.innerHTML=`<div><div class="alternar"><a class="ativo" href="#inicio">APRENDER</a><a href="#sala">SALA DE AULAS</a></div>
+  <h1>${S.titulo?x(S.titulo):'Aprenda e empreenda com <em id="palavra">informática</em>'}</h1>
+  <ul><li>Materiais que ligam a teoria à prática</li><li>Aulas ao vivo na sala de aulas</li><li>Inscrição por formulário online</li></ul></div>
+  <div class="montra"><div class="esfera"></div><p>${lema.innerHTML}</p></div>`;
+  d.firstElementChild.append(bt);
+  const nomes=["informática","programação","inglês","logística","marketing digital"];
+  let i=0;
+  clearInterval(girar);
+  girar=setInterval(()=>{const p=$("#palavra");if(p)p.textContent=nomes[++i%nomes.length]},2500);
+}
+function rota(){
+  mostrar();
+  const volta=()=>$("#conteudo").insertAdjacentHTML("afterbegin",'<a class="voltar" href="#inicio">Voltar ao início</a>');
+  if(location.hash==="#sala")sala().catch(falha);
+  else if(location.hash==="#exame"){inicio();volta()}
+  else if(location.hash==="#admin")painel().catch(falha);
+  else if(!CURSOS.some(c=>"#"+c.id===location.hash)){
+    const d=document.createElement("div");d.className="heroi";
+    $("#conteudo").prepend(d);
+    d.append($("h1"),$(".lema"),$("#conteudo .botao"));
+    if(S.titulo)$("h1").textContent=S.titulo;
+    if(S.lema)$(".lema").textContent=S.lema;
+    d.insertAdjacentHTML("afterend",'<h2>Novidades</h2><div id="novidades"></div>');
+    novidades().catch(falha);
+    extras();
+    capa();
+  }
+}
+removeEventListener("hashchange",mostrar);
+addEventListener("hashchange",rota);
+ligar();
+rota();
+API.site().then(n=>{
+  if(!n)return;
+  (n.cursos||[]).forEach(c=>Object.assign(CURSOS.find(o=>o.id===c.id)||{},c));
+  Object.assign(S,n,{cursos:CURSOS});Object.assign(LINKS,S.links);ligar();
+  if(location.hash!=="#admin")rota();
+}).catch(falha);
+</script>
+</body>
+</html>
